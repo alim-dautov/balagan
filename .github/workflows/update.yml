@@ -1,0 +1,41 @@
+name: Обновить данные
+on:
+  schedule:
+    - cron: '41 3 * * *' # раз в день, 06:41 по Москве
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/update.yml, tools/update.mjs]
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - id: month
+        run: echo "m=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+      # Иконки перекачиваются целиком раз в месяц, чтобы не нагружать сайт
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: icons-${{ steps.month.outputs.m }}
+      - name: Забрать данные
+        run: npm run update
+      - name: Проверить
+        run: npm test
+      - name: Сохранить, если что-то изменилось
+        run: |
+          git add -A
+          git diff --cached --quiet && { echo 'Новых данных нет'; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Данные за $(date +%d.%m.%Y)"
+          git pull --rebase
+          git push

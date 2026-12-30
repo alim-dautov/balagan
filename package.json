@@ -5,7 +5,7 @@
   "scripts": {
     "update": "node tools/update.mjs && node tools/sw.mjs",
     "sw": "node tools/sw.mjs",
-    "test": "node --test tools/lavka.test.mjs",
+    "test": "node --test tools/lavka.test.mjs tools/data.test.mjs",
     "start": "npx --yes http-server . -p 8080 -c-1"
   },
   "devDependencies": { "json5": "^2.2.3", "sharp": "^0.34.0" }

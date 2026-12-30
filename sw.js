@@ -1,14 +1,177 @@
 // Создан автоматически: tools/sw.mjs
-const CACHE = 'balagan-9cd2ceef2dc2';
-const FILES = ["./","app.css","app.js","data/common.json","data/h/arc-warden.json","data/h/axe.json","data/h/bex-and-bogg.json","data/h/crystal-maiden.json","data/h/dark-seer.json","data/h/dawnbreaker.json","data/h/dazzle.json","data/h/gyrocopter.json","data/h/hoodwink.json","data/h/invoker.json","data/h/keeper-of-the-light.json","data/h/kez.json","data/h/kunkka.json","data/h/largo.json","data/h/legion-commander.json","data/h/lina.json","data/h/marci.json","data/h/mars.json","data/h/mirana.json","data/h/muerta.json","data/h/oracle.json","data/h/snapfire.json","data/h/sniper.json","data/h/spirit-breaker.json","data/h/techies.json","data/h/timbersaw.json","data/h/troll-warlord.json","data/h/ursa.json","data/h/venomancer.json","data/h/void-spirit.json","data/h/windranger.json","fonts/dela-gothic-one-cyrillic-400-normal.woff2","fonts/dela-gothic-one-latin-400-normal.woff2","fonts/golos-text-cyrillic-wght-normal.woff2","fonts/golos-text-latin-wght-normal.woff2","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","img/face/arc-warden.webp","img/face/axe.webp","img/face/bex-and-bogg.webp","img/face/crystal-maiden.webp","img/face/dark-seer.webp","img/face/dawnbreaker.webp","img/face/dazzle.webp","img/face/gyrocopter.webp","img/face/hoodwink.webp","img/face/invoker.webp","img/face/keeper-of-the-light.webp","img/face/kez.webp","img/face/kunkka.webp","img/face/largo.webp","img/face/legion-commander.webp","img/face/lina.webp","img/face/marci.webp","img/face/mars.webp","img/face/mirana.webp","img/face/muerta.webp","img/face/oracle.webp","img/face/snapfire.webp","img/face/sniper.webp","img/face/spirit-breaker.webp","img/face/techies.webp","img/face/timbersaw.webp","img/face/troll-warlord.webp","img/face/ursa.webp","img/face/venomancer.webp","img/face/void-spirit.webp","img/face/windranger.webp","img/fig/arc-warden-s.webp","img/fig/arc-warden.webp","img/fig/axe-s.webp","img/fig/axe.webp","img/fig/bex-and-bogg-s.webp","img/fig/bex-and-bogg.webp","img/fig/crystal-maiden-s.webp","img/fig/crystal-maiden.webp","img/fig/dark-seer-s.webp","img/fig/dark-seer.webp","img/fig/dawnbreaker-s.webp","img/fig/dawnbreaker.webp","img/fig/dazzle-s.webp","img/fig/dazzle.webp","img/fig/gyrocopter-s.webp","img/fig/gyrocopter.webp","img/fig/hoodwink-s.webp","img/fig/hoodwink.webp","img/fig/invoker-s.webp","img/fig/invoker.webp","img/fig/keeper-of-the-light-s.webp","img/fig/keeper-of-the-light.webp","img/fig/kez-s.webp","img/fig/kez.webp","img/fig/kunkka-s.webp","img/fig/kunkka.webp","img/fig/largo-s.webp","img/fig/largo.webp","img/fig/legion-commander-s.webp","img/fig/legion-commander.webp","img/fig/lina-s.webp","img/fig/lina.webp","img/fig/marci-s.webp","img/fig/marci.webp","img/fig/mars-s.webp","img/fig/mars.webp","img/fig/mirana-s.webp","img/fig/mirana.webp","img/fig/muerta-s.webp","img/fig/muerta.webp","img/fig/oracle-s.webp","img/fig/oracle.webp","img/fig/snapfire-s.webp","img/fig/snapfire.webp","img/fig/sniper-s.webp","img/fig/sniper.webp","img/fig/spirit-breaker-s.webp","img/fig/spirit-breaker.webp","img/fig/techies-s.webp","img/fig/techies.webp","img/fig/timbersaw-s.webp","img/fig/timbersaw.webp","img/fig/troll-warlord-s.webp","img/fig/troll-warlord.webp","img/fig/ursa-s.webp","img/fig/ursa.webp","img/fig/venomancer-s.webp","img/fig/venomancer.webp","img/fig/void-spirit-s.webp","img/fig/void-spirit.webp","img/fig/windranger-s.webp","img/fig/windranger.webp","img/items.webp","img/souvenirs.webp","img/spells.webp","img/up/attack_damage.svg","img/up/attributes.svg","img/up/bigger_discounts.svg","img/up/cast_range.svg","img/up/lucky_charm.svg","img/up/magic_resist.svg","img/up/starting_gold.svg","img/up/vitality.svg","lavka.js","manifest.json"];
+// Файл хранится под ключом «путь?v=хеш», поэтому при обновлении качается только изменившееся
+const CACHE = 'balagan';
+const FILES = {
+ "app.css": "64c97ad7a2",
+ "app.js": "c2f9c2b166",
+ "data/common.json": "556a14bab1",
+ "data/h/arc-warden.json": "94c60d2347",
+ "data/h/axe.json": "f6252ebd46",
+ "data/h/bex-and-bogg.json": "ce85b7e550",
+ "data/h/crystal-maiden.json": "5e2edebf5e",
+ "data/h/dark-seer.json": "507f606160",
+ "data/h/dawnbreaker.json": "65c2389f85",
+ "data/h/dazzle.json": "0c58ccc46b",
+ "data/h/gyrocopter.json": "043b579181",
+ "data/h/hoodwink.json": "f88d44b9f7",
+ "data/h/invoker.json": "dea8322397",
+ "data/h/keeper-of-the-light.json": "54b7364c86",
+ "data/h/kez.json": "fe8632cbbb",
+ "data/h/kunkka.json": "44c3a2647c",
+ "data/h/largo.json": "ef4179a5ba",
+ "data/h/legion-commander.json": "c4cbeee197",
+ "data/h/lina.json": "9a0bcdd439",
+ "data/h/marci.json": "5b60ff1c7e",
+ "data/h/mars.json": "7b9848a6a9",
+ "data/h/mirana.json": "578449776d",
+ "data/h/muerta.json": "c1133bc454",
+ "data/h/oracle.json": "ddbca8f665",
+ "data/h/snapfire.json": "987436af0a",
+ "data/h/sniper.json": "6b0f85b779",
+ "data/h/spirit-breaker.json": "6418791122",
+ "data/h/techies.json": "97488efe26",
+ "data/h/timbersaw.json": "2392715dcd",
+ "data/h/troll-warlord.json": "48a8daf87b",
+ "data/h/ursa.json": "19e9007fd4",
+ "data/h/venomancer.json": "c6bd6f4a1b",
+ "data/h/void-spirit.json": "e245958d11",
+ "data/h/windranger.json": "3d59bc3ebd",
+ "fonts/dela-gothic-one-cyrillic-400-normal.woff2": "37082d5563",
+ "fonts/dela-gothic-one-latin-400-normal.woff2": "298d4d6e96",
+ "fonts/golos-text-cyrillic-wght-normal.woff2": "5ab534dc63",
+ "fonts/golos-text-latin-wght-normal.woff2": "62ffd3be4c",
+ "icons/apple-touch-icon.png": "ad2b92191d",
+ "icons/icon-192.png": "db004e568e",
+ "icons/icon-512.png": "523dc1b5c5",
+ "icons/maskable-512.png": "6bbe7de791",
+ "img/face/arc-warden.webp": "688bf814b7",
+ "img/face/axe.webp": "b9ece39356",
+ "img/face/bex-and-bogg.webp": "2a24258f77",
+ "img/face/crystal-maiden.webp": "d6658e967f",
+ "img/face/dark-seer.webp": "f40b26aea9",
+ "img/face/dawnbreaker.webp": "9d7048646c",
+ "img/face/dazzle.webp": "fa39e5c00f",
+ "img/face/gyrocopter.webp": "87174c9d76",
+ "img/face/hoodwink.webp": "62f8cc3b0b",
+ "img/face/invoker.webp": "a60a1d6fd5",
+ "img/face/keeper-of-the-light.webp": "ac92f44ff0",
+ "img/face/kez.webp": "440d282b79",
+ "img/face/kunkka.webp": "1288acee4e",
+ "img/face/largo.webp": "f18bf6da4e",
+ "img/face/legion-commander.webp": "59d814df99",
+ "img/face/lina.webp": "59918b1db5",
+ "img/face/marci.webp": "42bfb5b111",
+ "img/face/mars.webp": "06ea2aeab4",
+ "img/face/mirana.webp": "979c31abbf",
+ "img/face/muerta.webp": "460dbb5889",
+ "img/face/oracle.webp": "7d93b816db",
+ "img/face/snapfire.webp": "14a650bbeb",
+ "img/face/sniper.webp": "8fe250a0d5",
+ "img/face/spirit-breaker.webp": "a6ded4206f",
+ "img/face/techies.webp": "d36c72cd84",
+ "img/face/timbersaw.webp": "06fa7c5ef7",
+ "img/face/troll-warlord.webp": "3d581773a6",
+ "img/face/ursa.webp": "97f7cab57d",
+ "img/face/venomancer.webp": "00192ba6be",
+ "img/face/void-spirit.webp": "8c1648bed2",
+ "img/face/windranger.webp": "e065304517",
+ "img/fig/arc-warden-s.webp": "72c3b6c0d2",
+ "img/fig/arc-warden.webp": "7dbdff3f3a",
+ "img/fig/axe-s.webp": "606a79c0ac",
+ "img/fig/axe.webp": "6adb913ccb",
+ "img/fig/bex-and-bogg-s.webp": "0c538466be",
+ "img/fig/bex-and-bogg.webp": "cb25c11c71",
+ "img/fig/crystal-maiden-s.webp": "7d94b693e6",
+ "img/fig/crystal-maiden.webp": "d0172cc9e8",
+ "img/fig/dark-seer-s.webp": "64a6c45be4",
+ "img/fig/dark-seer.webp": "f3428e2977",
+ "img/fig/dawnbreaker-s.webp": "17899107b2",
+ "img/fig/dawnbreaker.webp": "da5cd272d2",
+ "img/fig/dazzle-s.webp": "21954f845f",
+ "img/fig/dazzle.webp": "5b1d6b432b",
+ "img/fig/gyrocopter-s.webp": "74e90e8e27",
+ "img/fig/gyrocopter.webp": "f6ff577362",
+ "img/fig/hoodwink-s.webp": "2e212d2676",
+ "img/fig/hoodwink.webp": "d7f0a043e1",
+ "img/fig/invoker-s.webp": "816360f047",
+ "img/fig/invoker.webp": "186edc5fe7",
+ "img/fig/keeper-of-the-light-s.webp": "c608a55126",
+ "img/fig/keeper-of-the-light.webp": "4377847824",
+ "img/fig/kez-s.webp": "e0bd53a4ec",
+ "img/fig/kez.webp": "2355501f8c",
+ "img/fig/kunkka-s.webp": "ae9e4a727b",
+ "img/fig/kunkka.webp": "9a2c0e0882",
+ "img/fig/largo-s.webp": "a0cf5866ee",
+ "img/fig/largo.webp": "d03fd0900a",
+ "img/fig/legion-commander-s.webp": "d2ee2a8c90",
+ "img/fig/legion-commander.webp": "29fbda5a23",
+ "img/fig/lina-s.webp": "76177c3890",
+ "img/fig/lina.webp": "5f7ec6f97e",
+ "img/fig/marci-s.webp": "94190ba214",
+ "img/fig/marci.webp": "6d4f787ccf",
+ "img/fig/mars-s.webp": "ae434aed6b",
+ "img/fig/mars.webp": "9b1f242985",
+ "img/fig/mirana-s.webp": "d69beb1c11",
+ "img/fig/mirana.webp": "c67635982c",
+ "img/fig/muerta-s.webp": "417570c68b",
+ "img/fig/muerta.webp": "8324befa94",
+ "img/fig/oracle-s.webp": "834219b2ce",
+ "img/fig/oracle.webp": "9ff2b107c9",
+ "img/fig/snapfire-s.webp": "ef3d277803",
+ "img/fig/snapfire.webp": "8e3ee9488b",
+ "img/fig/sniper-s.webp": "688cbc25ad",
+ "img/fig/sniper.webp": "737a42528e",
+ "img/fig/spirit-breaker-s.webp": "c6c2687b75",
+ "img/fig/spirit-breaker.webp": "ac95ee5877",
+ "img/fig/techies-s.webp": "ab11d71039",
+ "img/fig/techies.webp": "83a8a46866",
+ "img/fig/timbersaw-s.webp": "eaaa548127",
+ "img/fig/timbersaw.webp": "a8a42f6e35",
+ "img/fig/troll-warlord-s.webp": "7f23a5b6ac",
+ "img/fig/troll-warlord.webp": "0c71891a4c",
+ "img/fig/ursa-s.webp": "7550d05494",
+ "img/fig/ursa.webp": "8077938e21",
+ "img/fig/venomancer-s.webp": "f065e975da",
+ "img/fig/venomancer.webp": "5cb263af25",
+ "img/fig/void-spirit-s.webp": "af9057e415",
+ "img/fig/void-spirit.webp": "fa060bf9cd",
+ "img/fig/windranger-s.webp": "f07a6363ce",
+ "img/fig/windranger.webp": "01fa419ac4",
+ "img/items.webp": "098e46bd7d",
+ "img/souvenirs.webp": "f3a6b1ad73",
+ "img/spells.webp": "3b178ef4c5",
+ "img/up/attack_damage.svg": "afcfac5a7d",
+ "img/up/attributes.svg": "e8db465e27",
+ "img/up/bigger_discounts.svg": "7470968860",
+ "img/up/cast_range.svg": "4a82ca69c1",
+ "img/up/lucky_charm.svg": "d63d37c760",
+ "img/up/magic_resist.svg": "75baaf1b24",
+ "img/up/starting_gold.svg": "7f52509b1f",
+ "img/up/vitality.svg": "14ca7e4da9",
+ "": "32a2d26140",
+ "lavka.js": "abfb5b129d",
+ "manifest.json": "89c0c86279"
+};
+const url = f => new URL(f + '?v=' + FILES[f], registration.scope).href;
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    const have = new Set((await c.keys()).map(r => r.url));
+    await c.addAll(Object.keys(FILES).map(url).filter(u => !have.has(u)));
+    await self.skipWaiting();
+  }));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('balagan-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith('balagan-')) await caches.delete(k);
+    const c = await caches.open(CACHE), keep = new Set(Object.keys(FILES).map(url));
+    for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r);
+    await self.clients.claim();
+  })());
 });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  const key = e.request.mode === 'navigate' ? './' : e.request;
-  e.respondWith(caches.open(CACHE).then(c => c.match(key, { ignoreSearch: true })).then(r => r || fetch(e.request)));
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || !u.href.startsWith(registration.scope)) return;
+  const f = e.request.mode === 'navigate' ? '' : decodeURIComponent(u.href.slice(registration.scope.length).split(/[?#]/)[0]);
+  if (!(f in FILES)) return;
+  e.respondWith(caches.open(CACHE).then(c => c.match(url(f))).then(r => r || fetch(e.request)));
 });

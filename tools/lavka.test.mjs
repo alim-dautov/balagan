@@ -1,42 +1,20 @@
+// Расчёт лавки на зафиксированных ценах (примеры из FAQ сайта), чтобы патчи баланса не ломали тест
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { solve, craft } from '../lavka.js';
-const { items, heroes } = JSON.parse(fs.readFileSync(new URL('../data/common.json', import.meta.url)));
-const id = n => Object.keys(items).find(k => items[k].n === n);
-const bag = (...n) => new Map(n.map(x => [id(x), 1]));
-const names = r => r.miss.map(x => items[x].n).sort();
+const items = {
+  horn: { c: 3925, p: [['sange', 'vanguard', 'lace']] }, vanguard: { c: 1700, p: [['vit', 'roh']] }, vit: { c: 1000 }, roh: { c: 700 },
+  sange: { c: 2000, r: 550, p: [['ogre', 'belt']] }, ogre: { c: 1000 }, belt: { c: 450 }, lace: { c: 225 },
+  knife: { c: 4700, r: 750, p: [['falcon', 'slayer']] }, falcon: { c: 1125 }, slayer: { c: 3100 },
+  twin: { c: 900, p: [['belt', 'belt']] },
+  alt: { c: 1450, p: [['ogre', 'belt'], ['roh', 'belt']], r: 100 },
+};
+const go = (id, ...bag) => { const { cost, miss, recipe } = solve(items, id, new Map(bag.map(x => [x, bag.filter(y => y === x).length]))); return { cost, miss, recipe }; };
 
-test('Vanguard → Minotaur Horn: Sange и Wind Lace, 2225 золота (как в FAQ сайта)', () => {
-  const r = solve(items, id('Minotaur Horn'), bag('Vanguard'));
-  assert.deepEqual([r.cost, r.recipe, names(r)], [2225, 0, ['Sange', 'Wind Lace']]);
-});
-test("Falcon Blade → Prince's Knife: Mage Slayer и рецепт 750, 3850 золота (как в FAQ сайта)", () => {
-  const r = solve(items, id("Prince's Knife"), bag('Falcon Blade'));
-  assert.deepEqual([r.cost, r.recipe, names(r)], [3850, 750, ['Mage Slayer']]);
-});
-test('часть части тоже засчитывается', () => {
-  const r = solve(items, id('Minotaur Horn'), bag('Ogre Axe'));
-  assert.equal(r.cost, items[id('Minotaur Horn')].c - items[id('Ogre Axe')].c);
-});
-test('один предмет не тратится дважды', () => {
-  for (const [k, x] of Object.entries(items)) for (const p of x.p ?? []) {
-    const twice = p.find((a, i) => p.indexOf(a) !== i);
-    if (twice) assert.ok(solve(items, k, new Map([[twice, 1]])).miss.includes(twice), x.n);
-  }
-});
-// У шести предметов цена в файлах игры чуть расходится с суммой частей — это данные сайта, не ошибка сборки
-test('цена предмета сходится с суммой частей и рецепта до 300 золота', () => {
-  const off = x => Math.min(...x.p.map(p => Math.abs(p.reduce((s, y) => s + items[y].c, x.r ?? 0) - x.c)));
-  assert.deepEqual(Object.values(items).filter(x => x.p && off(x) > 300).map(x => x.n), []);
-});
+test('Vanguard → Minotaur Horn: Sange и Wind Lace, 2225', () => assert.deepEqual(go('horn', 'vanguard'), { cost: 2225, miss: ['sange', 'lace'], recipe: 0 }));
+test("Falcon Blade → Prince's Knife: Mage Slayer и рецепт, 3850", () => assert.deepEqual(go('knife', 'falcon'), { cost: 3850, miss: ['slayer'], recipe: 750 }));
+test('часть части засчитывается', () => assert.deepEqual(go('horn', 'ogre'), { cost: 2925, miss: ['belt', 'vanguard', 'lace'], recipe: 550 }));
+test('один предмет не тратится дважды', () => assert.deepEqual(go('twin', 'belt').miss, ['belt']));
+test('два одинаковых засчитываются оба', () => assert.equal(go('twin', 'belt', 'belt').cost, 0));
+test('из двух рецептов берётся тот, что дешевле', () => assert.equal(go('alt', 'belt').cost, 800));
 test('пустой инвентарь ничего не собирает', () => assert.deepEqual(craft(items, Object.keys(items), []), []));
-test('файлы всех героев на месте и ссылаются на известные предметы', () => {
-  assert.equal(heroes.length, 31);
-  for (const h of heroes) {
-    const d = JSON.parse(fs.readFileSync(new URL(`../data/h/${h.slug}.json`, import.meta.url)));
-    assert.ok(d.builds.length && d.abilities.length && d.pool.length, h.slug);
-    for (const p of d.pool) assert.ok(items[p], `${h.slug}: ${p}`);
-    for (const f of [`fig/${h.slug}.webp`, `fig/${h.slug}-s.webp`, `face/${h.slug}.webp`]) assert.ok(fs.existsSync(new URL('../img/' + f, import.meta.url)), f);
-  }
-});
