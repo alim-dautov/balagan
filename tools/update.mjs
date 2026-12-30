@@ -172,7 +172,7 @@ async function main() {
       changed: d.changedNote && { date: d.changedNote.date, rows: noteRows(d.changedNote.rows), rest: d.changedNote.rest, stale: d.changedNote.stale },
       faq: d.faq.map(f => [f.q, f.a]),
     };
-    await fs.writeFile(path.join(ROOT, 'data/h', h.slug + '.json'), JSON.stringify(out));
+    await fs.writeFile(path.join(ROOT, 'data/h', h.slug + '.json'), JSON.stringify(out) + '\n');
     heroes.push({ slug: h.slug, n: h.name, attr: d.hero.attr, attrRu: d.hero.attrRu, free: h.free || undefined, cost: d.hero.cost,
       win: h.win, pick: h.pick, delta: h.delta, verdict: h.verdict, build: h.build?.name });
   }
@@ -195,7 +195,7 @@ async function main() {
   await fs.writeFile(path.join(ROOT, 'data/common.json'), JSON.stringify({
     updated: ov.generated, runs: ov.runs, matches: ov.matches, win: ov.win, level: ov.ascName,
     heroes, items: I, relics: R, souvenirs: S, alias, sprites: { i, s, v },
-  }));
+  }) + '\n');
   console.log(`Героев: ${heroes.length}, предметов: ${Object.keys(I).length}, реликвий: ${Object.keys(R).length}, сувениров: ${Object.keys(S).length}`);
   const noDesc = Object.values(S).filter(x => !x.desc).map(x => x.n);
   if (noDesc.length) console.log('Сувениры без описания:', noDesc.join(', '));

@@ -8,6 +8,7 @@ on:
     paths: [.github/workflows/update.yml, tools/update.mjs]
 permissions:
   contents: write
+  pages: write
 concurrency: update
 jobs:
   update:
@@ -31,6 +32,8 @@ jobs:
       - name: Проверить
         run: npm test
       - name: Сохранить, если что-то изменилось
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add -A
           git diff --cached --quiet && { echo 'Новых данных нет'; exit 0; }
@@ -39,3 +42,5 @@ jobs:
           git commit -m "Данные за $(date +%d.%m.%Y)"
           git pull --rebase
           git push
+          # Коммит бота сам может не запустить сборку сайта — просим явно
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
