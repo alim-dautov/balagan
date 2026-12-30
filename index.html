@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Гайды «Балагана»</title>
+<meta name="claude:search" content="Мобильный справочник по режиму «Балаган безумия» в Dota 2. Сетка героев: нажмите на героя, чтобы увидеть билды, предметы, примочки, сувениры и способности; лавка считает, какую реликвию собрать из купленного. Тёмно-сливовый цирковой фон, герои на полосатых афишах. Dota 2 Dark Carnival hero guide, build helper.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Билды, предметы и сувениры для каждого героя «Балагана безумия». Работает офлайн.">
+<meta name="theme-color" content="#1f0d29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Балаган">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="data/common.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="view"><p class="load">Поднимаем шатёр…</p></main>
+<nav class="bar" aria-label="Разделы">
+  <a href="#" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M3 12c5-1 8-4 9-7 1 3 4 6 9 7M5 12v9h14v-9M12 21c0-4-1.500-6-3-8M12 21c0-4 1.500-6 3-8"/></svg>Герои</a>
+  <a href="#lavka" data-nav="lavka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.500 12h-13zM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Лавка</a>
+</nav>
+<dialog id="sheet" aria-label="Подробности"><div class="grip"></div><button class="x" data-act="close" aria-label="Закрыть">✕</button><div id="sheet-body"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
